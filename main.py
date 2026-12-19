@@ -7,6 +7,9 @@ import argparse
 from discord.ext import commands
 from dotenv import load_dotenv
 
+import music_service
+
+
 logger = logging.getLogger(__name__)
 
 
@@ -22,7 +25,9 @@ class NEOBot(commands.Bot):
         )
 
     async def setup_hook(self):
+        await music_service.initialize(self)
         await self.tree.sync()
+
 
     async def on_ready(self):
         logger.info(
@@ -61,3 +66,4 @@ async def main():
 
 if __name__ == "__main__":
     asyncio.run(main())
+

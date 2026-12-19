@@ -1,4 +1,5 @@
 import models
+import music_service
 
 class Queue:
     def __init__(self):
@@ -7,7 +8,7 @@ class Queue:
         self.current_song: dict[int, models.Track] = {}
         self.playlist_buffer: dict[int, dict[int, list[models.Track]]] = {}
 
-    def add_track(self, gid: int, track: models.Track):
+    async def add_track(self, gid: int, track: models.Track):
 
         self.queue.setdefault(gid, []).append(track)
 
@@ -66,6 +67,16 @@ class Queue:
     def clear_queue(self, gid: int) -> None:
 
         self.queue.pop(gid, None)
+
+    def clear_playlist(self, gid: int) -> None:
+
+        self.playlist_buffer.pop(gid, None)
+
+    def clear_all(self, gid: int) -> None:
+        
+        self.queue.pop(gid, None)
+        self.playlist_buffer.pop(gid, None)
+        self.current_song.pop(gid, None)
 
     def get_queue_size(self, gid: int) -> int:
 

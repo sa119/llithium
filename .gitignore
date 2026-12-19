@@ -182,3 +182,5 @@ cython_debug/
 
 *.db
 dbsetting.py
+smart_streams_sdk-0.2.0-py3-none-any.whl
+openapi.yaml
